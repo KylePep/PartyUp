@@ -14,7 +14,6 @@ using PartyUp.Api.Infrastructure.Clients;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using System.Security.Claims;
-using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -200,24 +199,9 @@ builder.Services.AddCors(options =>
 
 #endregion
 
-#region Forwarded Headers
 
-// Behind a reverse proxy (Render, nginx), RemoteIpAddress is the proxy's IP.
-// Trust X-Forwarded-For/Proto so per-IP rate limiting sees the real client.
-builder.Services.Configure<ForwardedHeadersOptions>(options =>
-{
-    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
-    // The proxy's address isn't known ahead of time, so accept forwarded headers from any proxy.
-    // Safe only because the API is reachable solely through the platform proxy.
-    options.KnownNetworks.Clear();
-    options.KnownProxies.Clear();
-});
-
-#endregion
 
 var app = builder.Build();
-
-app.UseForwardedHeaders();
 
 if (!string.IsNullOrEmpty(app.Configuration.GetConnectionString("DefaultConnection")))
 {
