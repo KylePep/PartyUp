@@ -14,6 +14,7 @@ import GamesPage from "./pages/GamesPage";
 import SettingsPage from "./pages/SettingsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import AdminPage from "./pages/AdminPage";
+import { ServerWakeToast } from "./components/notifications/ServerWakeToast";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
       <NotificationProvider>
         <StickerProvider>
         <AuthProvider>
+          <ServerWakeToast />
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route element={<SignedInLayout />}>
